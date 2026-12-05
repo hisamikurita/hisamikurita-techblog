@@ -1,7 +1,6 @@
-import Image from "next/image";
 import { BaseHead } from "../../components/BaseHead";
 import { MicroCmsAboutDataType } from "@/types";
-import { META_TITLE, META_DESCRIPTION, ADSENSE } from "@/constants";
+import { META_TITLE, META_DESCRIPTION, ADSENSE, SITE_NAME } from "@/constants";
 import { ReactSVG } from "react-svg";
 import { Tabs } from "radix-ui";
 import LottieReact from "lottie-react";
@@ -9,6 +8,7 @@ import Trophy from "../../../public/lottie/trophy.json";
 import GoldMedal from "../../../public/lottie/gold-medal.json";
 import { CONTACT } from "@/constants";
 import { CardAdSense } from "@/components/CardAdSense";
+import { LogoMark } from "@/components/LogoMark";
 
 export const PageAbout = (data: MicroCmsAboutDataType) => {
   const metaData = {
@@ -26,7 +26,12 @@ export const PageAbout = (data: MicroCmsAboutDataType) => {
           <div className="mt-12 rounded-xl bg-gray-100 px-5 py-4">{intro}</div>
           <div className="mt-10 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-6 lg:gap-10">
             <div className="c-sub-container md:col-span-2">
-              <Image src="/ogp.jpg" alt="" width={1280} height={630} aria-hidden className="rounded-xl" />
+              <div aria-hidden className="aspect-[1200/630] rounded-xl bg-[#E5E5E5] px-[4.5%] py-[4.6%] [container-type:inline-size]">
+                <div className="flex h-full items-center justify-center gap-[6cqw] rounded-[1cqw] bg-white">
+                  <LogoMark count={100} className="h-[17.5cqw] w-[17.5cqw] shrink-0" />
+                  <p className="font-roboto text-[9.5cqw] font-bold leading-none tracking-wide">{SITE_NAME}</p>
+                </div>
+              </div>
               <p className="mt-10">このブログは東京で働くクリエイティブ・フロンエンドデベロッパーのプライベートな情報発信ブログです。</p>
               <div className="mt-8">
                 副業でWEBサイト等の制作も行なっているので、ご相談をご希望の方は、kuritahisami@gmail.com
