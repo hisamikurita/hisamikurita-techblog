@@ -4,17 +4,19 @@ import { useDevice } from "@/hooks/useDevice";
 import { HamburgerMenuIcon, Cross1Icon, ArrowRightIcon } from "@radix-ui/react-icons";
 import { useHamburgerMenu } from "@/hooks/useHamburgerMenu";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
-import Image from "next/image";
 import { useRouter } from "next/router";
 import { ReactSVG } from "react-svg";
 import { cn } from "@/libs/tailwindMerge";
 import { HeaderSearch } from "./HeaderSearch";
+import { Avatar3d } from "./Avatar3d";
+import { LogoMark } from "./LogoMark";
 
 export const BaseHeader = () => {
   const { isSp } = useDevice();
   const { isMenuOpen, toggleMenu } = useHamburgerMenu();
   useFocusTrap(isMenuOpen);
   const router = useRouter();
+  const isAbout = router.asPath === URL_ABOUT;
 
   return (
     <header className="fixed z-10 flex h-[60px] w-full items-center border-b-[1px] bg-white">
@@ -23,8 +25,9 @@ export const BaseHeader = () => {
           <p {...(isMenuOpen ? { inert: "" } : "")}>
             <Link href={URL_HOME} className="flex items-center gap-3 font-roboto text-xl font-semibold tracking-wide ">
               <span className="flex w-8 gap-2 overflow-hidden rounded-full">
-                <Image src="/images/logo.png" alt="" width={120} height={120} aria-hidden className={`${router.asPath === URL_ABOUT ? "-translate-x-10" : ""} w-8 rounded-full duration-300 ease-transform`} />
-                <Image src="/images/me.png" alt="" width={120} height={120} aria-hidden className={`${router.asPath === URL_ABOUT ? "-translate-x-10" : ""} w-8 rounded-full duration-300 ease-transform`} />
+                <LogoMark count={30} className={`${isAbout ? "-translate-x-10" : ""} h-8 w-8 shrink-0 duration-300 ease-transform`} />
+                {/* about へ移ったときに滑り込んだ瞬間から顔が映っているよう、どのページでも先に読み込んで描いておく。丸の外にある間は描画を止める */}
+                <Avatar3d isPreloaded className={`${isAbout ? "-translate-x-10" : ""} h-8 w-8 shrink-0 duration-300 ease-transform`} />
               </span>
               {SITE_NAME}
             </Link>
