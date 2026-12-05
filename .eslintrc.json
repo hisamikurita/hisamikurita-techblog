@@ -4,5 +4,5 @@
     "no-console": "error",
     "@next/next/no-img-element": "off"
   },
-  "ignorePatterns": ["node_modules/", ".next/", "public/lottie/*.json", "rss.ts"]
+  "ignorePatterns": ["node_modules/", ".next/", "public/lottie/*.json", "public/draco/", "rss.ts"]
 }
