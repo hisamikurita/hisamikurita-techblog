@@ -13,6 +13,9 @@ const BlogDetail = () => {
       const draftKey = getDraftKey(requestUrl);
       const contentId = getContentId(requestUrl);
       const data = await getBlogDetail({ draftKey }, true, contentId);
+      // 公開ページと同じ見た目にする。shiki が重いので、プレビューを開いたときだけ読み込む
+      const { parseRichEditor } = await import("@/utils/parseRichEditor");
+      data.body = await parseRichEditor({ body: data.body });
       setData(data);
     })();
   }, []);

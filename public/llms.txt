@@ -113,7 +113,7 @@
 
 ---
 
-Last Updated: 2026年12月6日
+Last Updated: 2026年12月11日
 Site Type: Personal Technical Blog
 Primary Language: Japanese
 Focus: Frontend Development, Animation, Performance Optimization
