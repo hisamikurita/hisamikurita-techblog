@@ -79,6 +79,33 @@
       @apply my-7;
     }
 
+    // 引用ブロックは、筆者の顔アイコンから出る吹き出しとして見せる（記事の中で感想を挟むとき用）。
+    // 顔アイコンはプロフィールカードの 3D アバター（Avatar3d）を正面向きで撮った静止画
+    // プレビューは本文を加工しないので、要素を足さずに CSS だけで顔と吹き出しのしっぽを描く
+    & blockquote {
+      @apply relative my-7 ml-[60px] rounded-xl border border-gray-300 bg-gray-100 px-4 py-3 text-[15px] leading-[1.8] md:ml-[72px];
+
+      &::before {
+        content: "";
+        @apply absolute left-[-60px] top-0 h-12 w-12 rounded-full border border-gray-300 md:left-[-72px] md:h-14 md:w-14;
+        background: url("/images/me-icon.webp") center / cover no-repeat;
+      }
+
+      // しっぽ。枠線を左と下だけ付けた正方形を45度回し、吹き出しの左辺に重ねる
+      &::after {
+        content: "";
+        @apply absolute left-[-7px] top-[18px] h-3 w-3 rotate-45 border-b border-l border-gray-300 bg-gray-100;
+      }
+
+      & p {
+        @apply my-0;
+      }
+
+      & p + p {
+        @apply mt-3;
+      }
+    }
+
     & img {
       @apply w-full rounded-xl border border-gray-300 object-cover;
     }
