@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const MAX_LINES = 2;
+const MAX_LINES = 3;
 const STEP = 40;
 const LIMIT = 3000;
 

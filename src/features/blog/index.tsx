@@ -75,10 +75,12 @@ export const PageBlogDetail = (data: MicroCmsBlogDetailDataType) => {
             <div className="flex flex-col gap-8">
               {isSp && <ContentsShare currentUrl={currentUrl} title={title || ""} />}
               <CardProfile />
-              <div>
-                <h2 className="border-b border-primary pb-1 text-lg">PR</h2>
-                <CardAdSense className="mt-4 block aspect-[16/9] w-full" googleAdsensePublisherId={ADSENSE.googleAdsensePublisherId} adSlot={ADSENSE.adSlot[0]} />
-              </div>
+              {ADSENSE.enabled && (
+                <div>
+                  <h2 className="border-b border-primary pb-1 text-lg">PR</h2>
+                  <CardAdSense className="mt-4 block aspect-[16/9] w-full" googleAdsensePublisherId={ADSENSE.googleAdsensePublisherId} adSlot={ADSENSE.adSlot[0]} />
+                </div>
+              )}
               {!isSp && (
                 <div className="sticky top-[84px] mb-7 hidden md:block">
                   <Toc toc={tocData} />
@@ -88,7 +90,7 @@ export const PageBlogDetail = (data: MicroCmsBlogDetailDataType) => {
           </div>
           <div className="mt-13">
             {!isSp && <ContentsShare currentUrl={currentUrl} title={title || ""} className="mt-12" />}
-            <CardAdSense className="mt-12 block w-full" googleAdsensePublisherId={ADSENSE.googleAdsensePublisherId} adFormat="autorelaxed" adSlot={ADSENSE.adSlot[2]} />
+            {ADSENSE.enabled && <CardAdSense className="mt-12 block w-full" googleAdsensePublisherId={ADSENSE.googleAdsensePublisherId} adFormat="autorelaxed" adSlot={ADSENSE.adSlot[2]} />}
             <ContentsRelatedArticles relatedArticles={relatedArticles} />
           </div>
         </div>

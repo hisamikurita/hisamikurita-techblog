@@ -93,10 +93,12 @@ export const PageAbout = (data: MicroCmsAboutDataType) => {
                 </Tabs.Root>
               </div>
             </div>
-            <div className="flex flex-col gap-4">
-              <h2 className="border-b border-primary pb-1 text-lg">PR</h2>
-              <CardAdSense className="block aspect-[16/9] w-full" googleAdsensePublisherId={ADSENSE.googleAdsensePublisherId} adSlot={ADSENSE.adSlot[0]} />
-            </div>
+            {ADSENSE.enabled && (
+              <div className="flex flex-col gap-4">
+                <h2 className="border-b border-primary pb-1 text-lg">PR</h2>
+                <CardAdSense className="block aspect-[16/9] w-full" googleAdsensePublisherId={ADSENSE.googleAdsensePublisherId} adSlot={ADSENSE.adSlot[0]} />
+              </div>
+            )}
           </div>
         </div>
       </div>

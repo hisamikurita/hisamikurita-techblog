@@ -80,6 +80,8 @@ export const RSS = {
 export const presetURLs = ["github.com", "hsmkrt1996.com", "awwwards.com", "developer.mozilla.org", "gsap.com"];
 
 export const ADSENSE = {
+  // 広告（PR 枠・AdSense のスクリプト）を出すか。一旦非表示にしている。true に戻せば全部元どおり出る
+  enabled: false,
   googleAdsensePublisherId: process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_PUBLISHER_ID || "",
   adSlot: ["6415242179", "9487595248", "2990755062"],
 };
