@@ -17,7 +17,7 @@ export const convertToArticle = (result: SearchResultData): Article => {
       id: result.category || "works",
       name: result.category || "Works",
     },
-    thumbnailEmoji: result.thumbnailEmoji || "smile",
+    thumbnailEmoji: result.thumbnailEmoji,
     publishedAt: result.publishedAt,
     updatedAt: result.updatedAt,
   };
